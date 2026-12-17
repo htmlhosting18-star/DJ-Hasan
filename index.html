@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DJ Chat ROOM - Royal Club Edition</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="phone-container">
+
+    <!-- SCREEN 1: EMAIL LOGIN -->
+    <div id="login-screen" class="screen active">
+        <div>
+            <div style="height: 35px;"></div>
+            <h2 class="login-title">DJ Chat ROOM</h2>
+            <p class="login-subtitle">আপনার ইমেইল ঠিকানা লিখুন</p>
+
+            <div class="input-group">
+                <span class="material-icons input-prefix-icon">email</span>
+                <input
+                    type="email"
+                    id="gmail-input"
+                    autocomplete="email"
+                    placeholder="আপনার জিমেইল (example@gmail.com)"
+                >
+            </div>
+</div>
+
+        <button class="submit-circle-btn" onclick="openConfirmDialog()" title="পরবর্তী ধাপে যান">
+            <span class="material-icons">arrow_forward</span>
+        </button>
+    </div>
+
+    <!-- CONFIRM EMAIL DIALOG -->
+    <div id="confirm-dialog" class="dialog-overlay">
+        <div class="dialog-box">
+            <h4>এই জিমেইল দিয়ে পরবর্তী ধাপে যাবেন?</h4>
+            <p id="display-confirm-gmail">example@gmail.com</p>
+            <div class="dialog-sub-pass">এই ইমেইলটি আপনার অ্যাকাউন্ট পরিচিতি হিসেবে ব্যবহার হবে।</div>
+            <div class="dialog-actions">
+                <span onclick="closeConfirmDialog()">সম্পাদনা</span>
+                <span onclick="goToProfileScreenDirect()">ঠিক আছে</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN 3: PROFILE SETUP WITH BANNER -->
+    <div id="profile-screen" class="screen">
+        <div class="app-header">
+            <span class="material-icons back-btn" onclick="switchScreen('login-screen')">arrow_back</span>
+            <span>প্রোফাইল সেটআপ</span>
+        </div>
+        
+        <div class="profile-setup-banner" id="setup-banner-preview">
+            <label class="banner-pick-chip">
+                <span class="material-icons" style="font-size:14px;">image</span>
+                <span>ব্যানার ছবি</span>
+                <input type="file" accept="image/*" style="display:none;" onchange="pickProfileBanner(this)">
+            </label>
+        </div>
+
+        <div style="padding: 0 20px 20px 20px; width:100%;">
+            <div class="avatar-upload-container">
+                <div class="avatar-preview" id="avatar-preview">
+                    <span class="material-icons" style="font-size: 46px; color: #64748b;">account_circle</span>
+                </div>
+                <label class="gallery-pick-btn" title="প্রোফাইল ছবি নিন">
+                    <span class="material-icons" style="font-size: 18px;">add_photo_alternate</span>
+                    <input type="file" id="avatar-file" accept="image/*" style="display:none;" onchange="previewProfileImage(this)">
+                </label>
+            </div>
+
+            <input type="text" id="profile-name" class="profile-input" placeholder="আপনার নাম (যেমন: DJ HASAN)">
+            <input type="text" id="profile-username" class="profile-input" placeholder="ইউজার নেম (যেমন: dj_hasan)">
+
+            <div class="pre-room-gear-row">
+                <button class="pre-gear-btn" onclick="openCrownGiftPanel('frames')">
+                    <span class="material-icons" style="font-size:16px; color:#facc15;">workspace_premium</span>
+                    <span>মুকুট লাগান</span>
+                </button>
+                <button class="pre-gear-btn" onclick="openCrownGiftPanel('entries')">
+                    <span class="material-icons" style="font-size:16px; color:#f472b6;">auto_awesome</span>
+                    <span>এন্ট্রি লাগান</span>
+                </button>
+            </div>
+
+            <button class="profile-save-btn" onclick="saveProfile()">লগইন সম্পন্ন করুন</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 4: DASHBOARD -->
+    <div id="dashboard-screen" class="screen">
+        <div class="app-header" style="justify-content: space-between;">
+            <span class="material-icons" onclick="openUserProfileModal(currentUser)" style="cursor:pointer;">account_circle</span>
+            <span>DJ Chat ROOM</span>
+            <span class="material-icons" onclick="openCrownGiftPanel('frames')" style="cursor:pointer;">workspace_premium</span>
+        </div>
+        <div class="tabs-header">
+            <div class="tab-item active" id="tab-chats" onclick="switchTab('chats')">চ্যাট রুম</div>
+            <div class="tab-item" id="tab-club" onclick="switchTab('club')">ভয়েস ক্লাব</div>
+        </div>
+
+        <div id="content-chats" class="tab-content active">
+            <div class="chat-room-view">
+                <div class="chat-messages-box" id="global-chat-box">
+                    <div class="msg-with-avatar">
+                        <div class="avatar-container-fixed"><div class="inner-profile-pic">S</div></div>
+                        <div class="msg-bubble-content">
+                            <div class="msg-user-name">DJ Chat ROOM</div>
+                            <div class="msg-text-main">DJ Chat ROOM এ স্বাগতম! এখানে সবাই এক সাথে মেসেজ করুন..💬</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-input-bar">
+                    <input type="text" id="global-chat-input" style="background:#1e2b42; color:#fff; font-weight: 600; flex:1; padding:11px 14px; border:1px solid rgba(148,163,184,0.2); border-radius:20px; outline:none;" placeholder="মেসেজ লিখুন.......">
+                    <button class="submit-circle-btn" style="width:40px; height:40px; box-shadow:none;" onclick="sendGlobalChatMessage()">
+                        <span class="material-icons" style="font-size:18px;">send</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="content-club" class="tab-content">
+            <div class="group-list-container">
+                <div class="dash-equip-card">
+                    <div>
+                        <div style="font-size:12px; font-weight:800; color:#38bdf8;">রুমের আগে মুকুট ও এন্ট্রি সেটআপ</div>
+                        <div style="font-size:11px; color:#94a3b8; margin-top:2px;" id="dash-gear-status">মুকুট ও এন্ট্রি রেডি আছে</div>
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                        <button class="pre-gear-btn" style="padding:6px 10px;" onclick="openCrownGiftPanel('frames')">মুকুট</button>
+                        <button class="pre-gear-btn" style="padding:6px 10px;" onclick="openCrownGiftPanel('entries')">এন্ট্রি</button>
+                    </div>
+                </div>
+
+                <!-- Card 1: DJ HASAN OFFICIAL -->
+                <div class="single-group-card" onclick="enterVoiceRoom('official')">
+                    <div class="group-card-img">
+                        <span class="material-icons" style="font-size:32px;">groups</span>
+                    </div>
+                    <div class="group-info">
+                        <h3>🐦‍🔥DJ HASAN OFFICIAL🐦‍🔥</h3>
+                        <p style="color: #38bdf8; font-weight: 700; font-size:13px; margin:2px 0;">🔹 টপিক: DJ HASAN Chat ROOM</p>
+                        <p style="font-size:12px; color:#cbd5e1;">অনলাইন মেম্বার: <span id="dash-member-count" style="font-weight:800; color:#4ade80;">102</span> member</p>
+                    </div>
+                </div>
+
+                <!-- Card 2: ইমু অনলাইন -->
+                <div class="single-group-card" onclick="enterVoiceRoom('imo_online')">
+                    <div class="group-card-img" id="imo-online-card-thumb">
+                        <span class="material-icons" style="font-size:30px;">forum</span>
+                    </div>
+                    <div class="group-info">
+                        <h3>ইমু অনলাইন</h3>
+                        <p style="color: #f472b6; font-weight: 700; font-size:13px; margin:2px 0;">🔹 টপিক: DJ HASAN Chat ROOM</p>
+                        <p style="font-size:12px; color:#cbd5e1;">অনলাইন মেম্বার: <span style="font-weight:800; color:#4ade80;">1</span> member</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN 5: VOICE CLUB ROOM -->
+    <div id="room-screen" class="screen">
+        <div class="room-custom-header">
+            <div class="room-profile-meta" onclick="openUserProfileModal(currentUser)" style="cursor:pointer;">
+                <div class="room-group-thumb" id="room-header-thumb">
+                    <span class="material-icons" style="font-size:21px;">groups</span>
+                </div>
+                <div class="room-title-details">
+                    <h3 id="room-header-title">DJ ROOM</h3>
+                    <p id="room-mode-subtext">OFFICIAL</p>
+                </div>
+            </div>
+            
+            <div class="room-header-actions">
+                <button class="top-circle-tool-btn" id="host-room-settings-btn" style="display:none;" onclick="openHostRoomSettings()" title="হোস্ট রুম সেটিংস">
+                    <span class="material-icons" style="font-size:17px; color:#facc15;">tune</span>
+                </button>
+                <button class="top-circle-tool-btn" onclick="openMusicPanel()" title="গান অ্যাড ও প্লে করুন">
+                    <span class="material-icons" style="font-size:17px; color:#f472b6;">music_note</span>
+                </button>
+                <div class="live-active-indicator">
+                    <span class="live-dot-pulse"></span>
+                    <span id="room-live-active-counter">102</span>
+                </div>
+                <button class="room-join-btn" id="room-join-trigger" onclick="pressJoinGroup()">Join</button>
+                <button class="room-exit-btn" onclick="exitVoiceRoom()">Leave</button>
+            </div>
+        </div>
+
+        <div class="active-music-strip" id="active-music-bar">
+            <div style="display:flex; align-items:center; gap:6px; overflow:hidden;">
+                <span class="material-icons" style="font-size:16px; color:#f472b6;">graphic_eq</span>
+                <span id="playing-song-title" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:700; color:#fbcfe8;">কোনো গান চলছে না</span>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <button onclick="togglePlayPauseSong()" style="background:#8b5cf6; border:none; color:#fff; border-radius:10px; padding:2px 8px; font-size:11px; font-weight:800; cursor:pointer;" id="play-pause-btn">Pause</button>
+                <button onclick="openMusicPanel()" style="background:transparent; border:none; color:#38bdf8; font-size:11px; font-weight:800; cursor:pointer;">+ গান</button>
+            </div>
+        </div>
+        <audio id="room-audio-player" onended="onSongEnded()"></audio>
+
+        <div class="big-gift-showcase-banner" id="big-gift-banner">
+            <span class="big-gift-icon-giant" id="big-gift-icon-el">🌹</span>
+            <div class="big-gift-caption" id="big-gift-text-el">গিফট পাঠানো হয়েছে</div>
+        </div>
+
+        <div class="seats-container" id="seats-grid"></div>
+
+        <div class="entry-container-box-holder">
+            <div class="imo-royal-entry-card" id="entry-banner-popup">
+                <img id="entry-effect-visual" class="entry-effect-banner-img" src="" alt="Entry Effect">
+                <div class="premium-entry-pill">
+                    <div class="entry-mini-avatar-wrap" id="entry-banner-avatar"></div>
+                    <span class="entry-badge-tag" id="entry-badge-label">SVIP.1</span>
+                    <div class="entry-welcome-text">
+                        <span id="entry-banner-username">User</span> এন্ট্রি নিয়েছেন🔥
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="room-messages-dark" id="room-chat-container">
+            <div class="msg-dark-wrap">
+                <div class="avatar-container-fixed"><div class="inner-profile-pic" style="background: #f43f5e;">S</div></div>
+                <div class="msg-dark-bubble">
+                    <div class="msg-user-name" style="color:#fb7185;">DJ System</div>
+                    <div style="font-size:13px; color:#e2e8f0;">ডিজে চ্যাট রুমে স্বাগতম! এন্ট্রি টেস্ট: <span style="color:#38bdf8; font-weight:800;">/join</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="room-footer-custom">
+            <input type="text" class="room-large-input" id="room-msg-input" placeholder="মেসেজ লিখুন....">
+            <button class="submit-circle-btn" style="width:40px; height:40px; box-shadow:none; background:linear-gradient(135deg, #10b981, #22c55e);" onclick="sendRoomMessage()">
+                <span class="material-icons" style="font-size:18px;">send</span>
+            </button>
+
+            <label class="footer-icon-btn" title="ব্যাকগ্রাউন্ড ছবি পরিবর্তন">
+                <span class="material-icons gallery-bg-icon">photo_library</span>
+                <span class="gallery-bg-text">ব্যাকগ্রাউন্ড</span>
+                <input type="file" accept="image/*" style="display:none;" onchange="changeRoomBackgroundFromGallery(this)">
+            </label>
+
+            <div class="footer-icon-btn" onclick="openEmojiPanel()">
+                <span class="material-icons emoji-btn-icon">sentiment_satisfied_alt</span>
+                <span class="emoji-btn-text">ইমোজি</span>
+            </div>
+
+            <div class="footer-icon-btn" onclick="openGiftPanel()">
+                <span class="material-icons gift-btn-icon">card_giftcard</span>
+                <span class="gift-btn-text">গিফট বক্স</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEAT ACTION SHEET -->
+    <div id="action-panel" class="action-panel-overlay" onclick="closeActionPanel()">
+        <div class="action-sheet" onclick="event.stopPropagation()">
+            <h4 id="action-sheet-title">সিট অ্যাকশন মেনু</h4>
+            <div id="action-buttons-container"></div>
+        </div>
+    </div>
+
+    <!-- HOST ONLY ROOM CONTROL SHEET -->
+    <div id="host-settings-panel" class="action-panel-overlay" onclick="closeHostRoomSettings()">
+        <div class="action-sheet" onclick="event.stopPropagation()">
+            <h4>👑 হোস্ট রুম কন্ট্রোল প্যানেল 👑</h4>
+            <button class="action-btn" onclick="lockAllSeats()">
+                <span class="material-icons" style="color:#f43f5e;">lock</span>
+                <span>All Seat Lock (সব সিট লক করুন)</span>
+            </button>
+            <button class="action-btn" onclick="unlockAllSeats()">
+                <span class="material-icons" style="color:#4ade80;">lock_open</span>
+                <span>All Seat Unlock (সব সিট আনলক করুন)</span>
+            </button>
+            <div style="height:1px; background:#273549; margin:8px 0;"></div>
+            <button class="action-btn" onclick="setSeatCountMode(5)">
+                <span class="material-icons" style="color:#facc15;">military_tech</span>
+                <span>৫ সিট মোড (রাজার / কিং স্টাইল সিট)</span>
+            </button>
+            <button class="action-btn" onclick="setSeatCountMode(10)">
+                <span class="material-icons" style="color:#38bdf8;">grid_view</span>
+                <span>১০ সিট মোড (সাধারণ ১০ সিট)</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- CROWN & ENTRY STORE SHEET -->
+    <div id="crown-panel" class="action-panel-overlay" onclick="closeCrownPanel()">
+        <div class="action-sheet" onclick="event.stopPropagation()">
+            <h4>✨ মুকুট ও এন্ট্রি সেটআপ ✨</h4>
+            <div class="store-switch-tabs">
+                <button class="store-tab-btn active" id="btn-tab-frames" onclick="switchStoreCategory('frames')">👑 মুকুটের লিংক</button>
+                <button class="store-tab-btn" id="btn-tab-entries" onclick="switchStoreCategory('entries')">🚀 এন্ট্রির লিংক</button>
+            </div>
+            <div class="crowns-list-grid" id="frame-store-dynamic-list"></div>
+        </div>
+    </div>
+
+    <!-- EMOJI EFFECT PICKER SHEET -->
+    <div id="emoji-panel" class="action-panel-overlay" onclick="closeEmojiPanel()">
+        <div class="action-sheet" onclick="event.stopPropagation()">
+            <h4>😄 আইডির ওপর ইমোজি ইফেক্ট মারুন 😄</h4>
+            <div class="emoji-grid-box" id="emoji-picker-grid"></div>
+        </div>
+    </div>
+
+    <!-- IMO STYLE GIFT BOX SHEET -->
+    <div id="gift-panel" class="action-panel-overlay" onclick="closeGiftPanel()">
+        <div class="action-sheet" onclick="event.stopPropagation()">
+            <div class="imo-gift-top-bar">
+                <div class="gift-sender-left">
+                    <div class="gift-small-avatar" id="gift-top-avatar">D</div>
+                    <div>
+                        <div style="font-size:12px; font-weight:800; color:#fff;" id="gift-top-name">DJ HASAN</div>
+                        <div style="font-size:10px; color:#94a3b8;">গিফট পাঠান</div>
+                    </div>
+                </div>
+
+                <div class="gift-center-gear">
+                    <img id="gift-top-crown-img" src="" style="width:24px; height:24px; object-fit:contain; display:none;" title="লাগানো মুকুট">
+                    <img id="gift-top-entry-img" src="" style="width:32px; height:24px; object-fit:contain; display:none;" title="লাগানো এন্ট্রি">
+                    <span style="font-size:10px; font-weight:800; color:#fde047;" id="gift-top-badge">SVIP.1</span>
+                </div>
+
+                <div class="gift-diamond-badge">
+                    <span>💎</span>
+                    <span id="user-diamond-balance">500</span>
+                    <span>ডায়মন্ড</span>
+                </div>
+            </div>
+
+            <div class="daily-claim-open-bar">
+                <div style="font-size:12px; font-weight:800; color:#fde047;">🎁 ডেইলি ফ্রি ডায়মন্ড বক্স (৫০০ + ৫০০)</div>
+                <button class="open-daily-claim-btn" onclick="openDailyClaimBox()">ডেইলি ক্লেইম</button>
+            </div>
+
+            <div class="gift-grid-box" id="gift-picker-grid"></div>
+        </div>
+    </div>
+
+    <!-- DEDICATED DAILY CLAIM BOX MODAL -->
+    <div id="daily-claim-modal" class="dialog-overlay" onclick="closeDailyClaimBox()">
+        <div class="daily-claim-box-card" onclick="event.stopPropagation()">
+            <div class="daily-claim-header">
+                <div style="font-size:15px; font-weight:900; color:#fde047;">💎 ডেইলি ক্লেইম বক্স</div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <span class="gift-diamond-badge">💎 <span id="claim-modal-diamond-total">500</span></span>
+                    <button class="imo-prof-close" style="position:static; width:26px; height:26px;" onclick="closeDailyClaimBox()">
+                        <span class="material-icons" style="font-size:15px;">close</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="claim-cards-grid">
+                <div class="claim-slot-card" id="claim-card-1">
+                    <div style="font-size:28px;">💎</div>
+                    <div class="claim-amount-title">৫০০ ডায়মন্ড</div>
+                    <button class="claim-action-btn" id="claim-btn-1" onclick="claimDailyDiamondSlot(1)">ক্লেইম</button>
+                </div>
+
+                <div class="claim-slot-card" id="claim-card-2">
+                    <div style="font-size:28px;">💎</div>
+                    <div class="claim-amount-title">৫০০ ডায়মন্ড</div>
+                    <button class="claim-action-btn" id="claim-btn-2" onclick="claimDailyDiamondSlot(2)">ক্লেইম</button>
+                </div>
+            </div>
+
+            <div class="daily-tomorrow-note" id="daily-claim-status-note">
+                টুডে: ৫০০ + ৫০০ ডায়মন্ড ক্লেইম করুন। কালকে আপনি আরো ৫০০ ডায়মন্ড গিফট পাবেন / ক্লেইম করতে পারবেন!
+            </div>
+        </div>
+    </div>
+
+    <!-- MUSIC ADD & PLAYER SHEET -->
+    <div id="music-panel" class="action-panel-overlay" onclick="closeMusicPanel()">
+        <div class="action-sheet" onclick="event.stopPropagation()">
+            <h4>🎵 রুম গান প্লেয়ার ও গান অ্যাড 🎵</h4>
+            <label class="pre-gear-btn" style="width:100%; padding:12px; margin-bottom:12px;">
+                <span class="material-icons" style="font-size:18px; color:#38bdf8;">library_music</span>
+                <span>ফোন থেকে নতুন গান অ্যাড করুন</span>
+                <input type="file" accept="audio/*" style="display:none;" onchange="addSongFromDevice(this)">
+            </label>
+            <div id="song-playlist-container" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+    </div>
+
+    <!-- IMO STYLE FULL USER PROFILE POPUP -->
+    <div id="imo-profile-modal" class="dialog-overlay" onclick="closeUserProfileModal()">
+        <div class="imo-profile-card" onclick="event.stopPropagation()">
+            <div class="imo-prof-cover" id="imo-view-banner">
+                <button class="imo-prof-close" onclick="closeUserProfileModal()">
+                    <span class="material-icons" style="font-size:16px;">close</span>
+                </button>
+            </div>
+            <div class="imo-prof-avatar-wrap">
+                <div class="imo-prof-avatar-circle" id="imo-view-avatar">D</div>
+                <div class="frame-layer-svg" id="imo-view-frame"></div>
+            </div>
+            <div style="text-align:center; padding:0 15px 10px 15px;">
+                <h3 id="imo-view-name" style="font-size:18px; font-weight:900;">DJ HASAN</h3>
+                <p id="imo-view-username" style="font-size:12px; color:#94a3b8;">@dj_hasan</p>
+                <div class="imo-badges-row">
+                    <span class="official-badge-pill">✓ OFFICIAL ID</span>
+                    <span class="official-badge-pill" style="background:linear-gradient(90deg,#ec4899,#8b5cf6); color:#fff;">DJ ROOM VIP</span>
+                </div>
+            </div>
+            <div class="imo-equipped-showcase">
+                <div>
+                    <div style="color:#facc15; font-weight:800;">👑 লাগানো মুকুট</div>
+                    <img id="imo-view-crown-img" src="" style="width:38px; height:38px; object-fit:contain; margin-top:4px;">
+                    <div id="imo-view-crown-label" style="color:#cbd5e1; font-size:10px;">নেই</div>
+                </div>
+                <div>
+                    <div style="color:#f472b6; font-weight:800;">🚀 লাগানো এন্ট্রি</div>
+                    <img id="imo-view-entry-img" src="" style="width:52px; height:38px; object-fit:contain; margin-top:4px;">
+                    <div id="imo-view-entry-label" style="color:#cbd5e1; font-size:10px;">SVIP.1</div>
+                </div>
+            </div>
+            <div class="imo-official-footer-tag" id="imo-view-official-footer">অফিসিয়াল ডিজে হাসান</div>
+        </div>
+    </div>
+
+</div>
+
+<script src="script.js" defer></script>
+
+</body>
+</html>
